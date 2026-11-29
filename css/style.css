@@ -1056,6 +1056,13 @@ form label {
   font-weight: 600;
 }
 
+#fh5co-event .event-wrap p a.venue-map {
+  color: #222;
+  text-decoration: underline;
+  text-decoration-color: #999;
+  text-underline-offset: 3px;
+}
+
 #fh5co-event .event-wrap iframe {
   display: block;
   width: 100%;
