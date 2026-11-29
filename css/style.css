@@ -1056,19 +1056,55 @@ form label {
   font-weight: 600;
 }
 
-#fh5co-event .event-wrap p a.venue-map {
-  color: #222;
-  text-decoration: underline;
-  text-decoration-color: #999;
-  text-underline-offset: 3px;
+#fh5co-event .event-wrap .venue-links {
+  display: grid;
+  gap: 10px;
+  clear: both;
 }
 
-#fh5co-event .event-wrap iframe {
-  display: block;
-  width: 100%;
-  height: 200px;
+#fh5co-event .event-wrap .venue-map {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid #e8e4de;
   border-radius: 8px;
-  filter: saturate(0.8);
+  background: #fbfaf8;
+  color: #292723;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#fh5co-event .event-wrap .venue-map:hover,
+#fh5co-event .event-wrap .venue-map:focus {
+  border-color: #b6a18b;
+  background: #f5f1eb;
+  color: #292723;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+#fh5co-event .event-wrap .venue-map > i {
+  color: #94765d;
+  font-size: 18px;
+}
+
+#fh5co-event .event-wrap .venue-map span {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#fh5co-event .event-wrap .venue-map small {
+  color: #77716a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#fh5co-event .event-wrap .venue-map small i {
+  margin-left: 4px;
+  font-size: 11px;
 }
 
 @media screen and (max-width: 768px) {
@@ -1085,8 +1121,12 @@ form label {
     min-height: 0;
   }
 
-  #fh5co-event .event-wrap iframe {
-    height: 180px;
+  #fh5co-event .event-wrap .venue-map {
+    grid-template-columns: 22px 1fr;
+  }
+
+  #fh5co-event .event-wrap .venue-map small {
+    grid-column: 2;
   }
 }
 
