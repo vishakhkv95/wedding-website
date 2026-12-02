@@ -34,8 +34,11 @@ body{background:var(--bg2);color:var(--ink);font-family:'Cormorant Garamond',Geo
 .dear[hidden]{display:none}
 #hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:600 12px 'Cormorant Garamond',serif;letter-spacing:.3em;color:var(--muted);z-index:9;pointer-events:none}
 #hint i{display:block;font-style:normal;font-size:20px;margin-top:4px;animation:b 1.6s ease-in-out infinite}
+#open-hint{position:absolute;left:0;right:0;top:calc(100% - 6px);text-align:center;font:600 16px 'Cormorant Garamond',serif;letter-spacing:.3em;color:var(--muted);pointer-events:none}
+#open-hint i{display:block;font-style:normal;font-size:24px;margin-top:4px;animation:b 1.6s ease-in-out infinite}
+#open-hint[hidden]{display:none}
 @keyframes b{50%{transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){#hint i{animation:none}}
+@media (prefers-reduced-motion:reduce){#hint i,#open-hint i{animation:none}}
 #details{background:var(--bg2);padding:56px 20px 90px;text-align:center}
 #details .in{max-width:620px;margin:0 auto}
 .lab{font:600 12px 'Cormorant Garamond',serif;letter-spacing:.3em;color:var(--accent);margin:0 0 10px}
@@ -101,6 +104,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <div style="margin-top:8px;font-size:15px;font-style:italic">With love</div>
 <div style="font-family:'Pinyon Script',cursive;font-size:34px;line-height:1.1">JV</div>
 </div>
+<div id="open-hint" hidden><i>↓</i>SCROLL DOWN</div>
 </div>
 </div>
 </div>
@@ -121,12 +125,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </div></section>
 <script>
 (function(){
-var sc=document.getElementById('scroll'),st=document.getElementById('stage'),env=document.getElementById('env'),flap=document.getElementById('flap'),bk=document.getElementById('back'),fr=document.getElementById('front'),cw=document.getElementById('cardw'),hint=document.getElementById('hint');
+var sc=document.getElementById('scroll'),st=document.getElementById('stage'),env=document.getElementById('env'),flap=document.getElementById('flap'),bk=document.getElementById('back'),fr=document.getElementById('front'),cw=document.getElementById('cardw'),hint=document.getElementById('hint'),openHint=document.getElementById('open-hint');
 var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 var vw,vh,E,H,Y0,s0,sf;
 var cl=function(x){return Math.max(0,Math.min(1,x))},ez=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},lr=function(a,b,t){return a+(b-a)*t};
 function layout(){
-vw=st.clientWidth;vh=st.clientHeight;E=Math.min(vw-32,520,vh*.78);H=E/1.5;Y0=vh*.16;s0=E*.86/600;sf=Math.min((vw-16)/600,(vh-24)/840);
+vw=st.clientWidth;vh=st.clientHeight;E=Math.min(vw-32,520,vh*.78);H=E/1.5;Y0=vh*.16;s0=E*.86/600;sf=Math.min((vw-16)/600,Math.max(0,(vh-96)/840));
 env.style.width=E+'px';env.style.height=H+'px';
 if(reduce)sc.style.height='100svh';
 }
@@ -140,6 +144,8 @@ flap.style.transform='rotateX('+(180*a)+'deg)';
 flap.style.zIndex=a>.5?1:4;
 flap.style.setProperty('--f',a>.5?'#D9B3A3':'#E9C8B9');
 document.getElementById('seal').style.opacity=1-cl(pp/.08);
+var fullyOpen=pp>=.98;
+openHint.hidden=!fullyOpen;
 hint.style.opacity=1-cl(pp/.1);
 var eTop=Y0-H/2,tS=eTop+.22*H,tB=eTop+.40*H-840*s0;
 var top=lr(lr(tS,tB,b),-840*sf/2,c),s=lr(s0,sf,c);
