@@ -144,7 +144,7 @@ if(pp<.6){var bot=(H-tr)/s;cw.style.clipPath='polygon(-3000px -3000px,3000px -30
 var vis=c>=.999?'hidden':'visible';bk.style.visibility=vis;flap.style.visibility=vis;fr.style.visibility=vis;
 }
 function onS(){requestAnimationFrame(render)}
-var dear=document.getElementById('dear'),baseTitle=document.title;
+var lab=document.getElementById('lab'),dear=document.getElementById('dear'),baseTitle=document.title;
 function guest(){
 var n=new URLSearchParams(location.search).get('to')||'';
 n=n.replace(/[-_+]+/g,' ').replace(/[^\p{L}\p{N} .'&]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);
@@ -153,8 +153,15 @@ return n;
 }
 function apply(){
 var n=guest();
-if(n){dear.hidden=false;dear.textContent='Dear '+n;document.title='For '+n+' – Joshna & Vishakh';}
-else{dear.hidden=true;document.title=baseTitle}
+if(n){
+lab.textContent='';
+var guestName=document.createElement('span'),coupleNames=document.createElement('small');
+guestName.textContent=n;
+coupleNames.textContent='Joshna & Vishakh';
+lab.appendChild(guestName);
+lab.appendChild(coupleNames);
+dear.hidden=false;dear.textContent='Dear '+n;document.title='For '+n+' – Joshna & Vishakh';
+}else{lab.innerHTML='Joshna &amp; Vishakh<small>ENGAGEMENT INVITATION</small>';dear.hidden=true;document.title=baseTitle}
 }
 apply();
 layout();render();
