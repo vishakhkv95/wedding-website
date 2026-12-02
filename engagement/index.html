@@ -24,6 +24,10 @@ body{background:var(--bg2);color:var(--ink);font-family:'Cormorant Garamond',Geo
 #front{top:0;height:100%;z-index:3;border-radius:6px;overflow:hidden}
 #lab{position:absolute;left:0;right:0;top:66%;text-align:center;font:400 clamp(22px,6.4vw,34px)/1 'Pinyon Script',cursive;color:#6B1222}
 #lab small{display:block;margin-top:6px;font:600 clamp(8px,2.2vw,11px) 'Cormorant Garamond',serif;letter-spacing:.3em;color:#8A5F12}
+#recipient-label{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;text-align:center;color:#6B1222;pointer-events:none}
+#recipient-label small{position:absolute;top:62%;right:0;left:0;margin-top:6px;font:600 clamp(8px,2.2vw,11px) 'Cormorant Garamond',serif;letter-spacing:.3em;color:#8A5F12}
+#recipient-label .recipient-name{position:absolute;right:0;bottom:14%;left:0;font:400 clamp(22px,6.4vw,34px)/1 'Pinyon Script',cursive}
+#recipient-label[hidden]{display:none}
 #env>#cardw{position:absolute;top:0;left:50%;width:600px;height:840px;margin-left:-300px;transform-origin:50% 0;z-index:2;will-change:transform;box-shadow:0 14px 40px rgba(60,10,20,.3)}
 #lab{top:60%;padding:0 8%}
 .dear{font:400 clamp(34px,9vw,48px)/1.1 'Pinyon Script',cursive;margin:0 0 28px;color:var(--ink)}
@@ -58,6 +62,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <div id="back" aria-hidden="true"></div>
 <div id="flap" aria-hidden="true"><svg viewBox="0 0 300 112" preserveAspectRatio="none"><polygon points="0,0 300,0 150,110"/></svg><div id="seal">J&amp;V</div></div>
 <div id="front" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0L150 104L0 200Z" fill="#EBCBBD"/><path d="M300 0L150 104L300 200Z" fill="#EBCBBD"/><path d="M0 200L150 104L300 200Z" fill="#F4DCCF"/><path d="M0 0L150 104L300 0M0 200L150 104L300 200" fill="none" stroke="#CDA494" stroke-width=".8"/></svg><div id="lab">Joshna &amp; Vishakh<small>ENGAGEMENT INVITATION</small></div></div>
+<div id="recipient-label" hidden></div>
 <div id="cardw">
 <div style="position:relative;width:600px;height:840px;box-sizing:border-box;overflow:hidden;background:#EDD9CB;font-family:'Cormorant Garamond',Georgia,serif;color:#6B1222;text-align:center">
 <div style="position:absolute;top:40px;left:27px;right:26px;bottom:38px;border:1.2px solid #B8893A;border-radius:273px 273px 0 0"></div>
@@ -144,7 +149,7 @@ if(pp<.6){var bot=(H-tr)/s;cw.style.clipPath='polygon(-3000px -3000px,3000px -30
 var vis=c>=.999?'hidden':'visible';bk.style.visibility=vis;flap.style.visibility=vis;fr.style.visibility=vis;
 }
 function onS(){requestAnimationFrame(render)}
-var lab=document.getElementById('lab'),dear=document.getElementById('dear'),baseTitle=document.title;
+var lab=document.getElementById('lab'),recipientLabel=document.getElementById('recipient-label'),dear=document.getElementById('dear'),baseTitle=document.title;
 function guest(){
 var n=new URLSearchParams(location.search).get('to')||'';
 n=n.replace(/[-_+]+/g,' ').replace(/[^\p{L}\p{N} .'&]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);
@@ -154,14 +159,17 @@ return n;
 function apply(){
 var n=guest();
 if(n){
-lab.textContent='';
+lab.hidden=true;
 var guestName=document.createElement('span'),coupleNames=document.createElement('small');
 guestName.textContent='To, '+n;
 coupleNames.textContent='Joshna & Vishakh';
-lab.appendChild(guestName);
-lab.appendChild(coupleNames);
+guestName.className='recipient-name';
+recipientLabel.textContent='';
+recipientLabel.appendChild(coupleNames);
+recipientLabel.appendChild(guestName);
+recipientLabel.hidden=false;
 dear.hidden=false;dear.textContent='Dear '+n;document.title='For '+n+' – Joshna & Vishakh';
-}else{lab.innerHTML='Joshna &amp; Vishakh<small>ENGAGEMENT INVITATION</small>';dear.hidden=true;document.title=baseTitle}
+}else{lab.hidden=false;recipientLabel.hidden=true;lab.innerHTML='Joshna &amp; Vishakh<small>ENGAGEMENT INVITATION</small>';dear.hidden=true;document.title=baseTitle}
 }
 apply();
 layout();render();
