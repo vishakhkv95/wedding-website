@@ -26,7 +26,8 @@ body{background:var(--bg2);color:var(--ink);font-family:'Cormorant Garamond',Geo
 #lab small{display:block;margin-top:6px;font:600 clamp(8px,2.2vw,11px) 'Cormorant Garamond',serif;letter-spacing:.3em;color:#8A5F12}
 #env>#cardw{position:absolute;top:0;left:50%;width:600px;height:840px;margin-left:-300px;transform-origin:50% 0;z-index:2;will-change:transform;box-shadow:0 14px 40px rgba(60,10,20,.3)}
 #lab{top:60%;padding:0 8%}
-.to{display:block;font:600 clamp(9px,2.4vw,12px) 'Cormorant Garamond',serif;letter-spacing:.3em;color:#8A5F12;margin-bottom:2px}
+.dear{font:400 clamp(34px,9vw,48px)/1.1 'Pinyon Script',cursive;margin:0 0 28px;color:var(--ink)}
+.dear[hidden]{display:none}
 #hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:600 12px 'Cormorant Garamond',serif;letter-spacing:.3em;color:var(--muted);z-index:9;pointer-events:none}
 #hint i{display:block;font-style:normal;font-size:20px;margin-top:4px;animation:b 1.6s ease-in-out infinite}
 @keyframes b{50%{transform:translateY(6px)}}
@@ -103,6 +104,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </div>
 </div>
 <section id="details"><div class="in">
+<p class="dear" id="dear" hidden></p>
 <p class="lab">SAVE THE DATE</p>
 <h2>January 3, 2027</h2>
 <p style="font-size:22px;margin:0;color:var(--muted)">Sunday · 11:30 AM</p>
@@ -142,7 +144,7 @@ if(pp<.6){var bot=(H-tr)/s;cw.style.clipPath='polygon(-3000px -3000px,3000px -30
 var vis=c>=.999?'hidden':'visible';bk.style.visibility=vis;flap.style.visibility=vis;fr.style.visibility=vis;
 }
 function onS(){requestAnimationFrame(render)}
-var lab=document.getElementById('lab'),baseTitle=document.title;
+var dear=document.getElementById('dear'),baseTitle=document.title;
 function guest(){
 var n=new URLSearchParams(location.search).get('to')||'';
 n=n.replace(/[-_+]+/g,' ').replace(/[^\p{L}\p{N} .'&]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);
@@ -151,8 +153,8 @@ return n;
 }
 function apply(){
 var n=guest();
-if(n){lab.textContent=n;document.title='For '+n+' – Joshna & Vishakh';}
-else{lab.innerHTML='Joshna &amp; Vishakh<small>ENGAGEMENT INVITATION</small>';document.title=baseTitle}
+if(n){dear.hidden=false;dear.textContent='Dear '+n;document.title='For '+n+' – Joshna & Vishakh';}
+else{dear.hidden=true;document.title=baseTitle}
 }
 apply();
 layout();render();
